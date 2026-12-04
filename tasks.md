@@ -31,7 +31,7 @@
     - [ ] 追加をPOST `/french` に変更
     - [ ] 編集・更新
     - [ ] 削除確認・削除
-  - [ ] 独自機能（`/lol_region`，`/car_power`，`/french_course`）の動作確認
+  - [x] 独自機能（`/lol_region`，`/car_power`，`/french_course`）の動作確認
   - [x] `report.js` の先頭に `"use strict";` があるかの確認
 - [ ] 開発者向け仕様書の作業（システムごとに1つ，計3つ）
   - [x] ドキュメントの構成の検討 :thinking:
