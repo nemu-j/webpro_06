@@ -1,0 +1,19 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>おまかせコース</title>
+</head>
+<body>
+  <h2>本日のおまかせコース</h2>
+  <table>
+    <tr><th>コース</th><th>料理名</th><th>価格（円）</th></tr>
+      <% for( let item of menu ) { %>
+        <tr><td><%= item.dish.course %></td><td><a href="/french/<%= item.number %>"><%= item.dish.name %></a></td><td><%= item.dish.price %></td></tr>
+      <% } %>
+  </table>
+  <p>合計：<%= total %>円</p>
+  <a href="/french_course">別のコースにする</a><br>
+  <a href="/french">メニュー一覧に戻る</a>
+</body>
+</html>

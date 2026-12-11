@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= region %>のチーム</title>
+</head>
+<body>
+  <h2><%= region %>のチーム</h2>
+  <table>
+    <tr><th>ID</th><th>チーム名</th><th>地域リーグ</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <% if( row.region == region ) { %>
+        <tr><td><%= row.id %></td><td><a href="/lol/<%= number %>"><%= row.team %></a></td><td><%= row.region %></td></tr>
+        <% } %>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/lol">チーム一覧に戻る</a>
+</body>
+</html>
