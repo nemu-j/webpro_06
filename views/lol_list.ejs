@@ -15,5 +15,18 @@
       <% } %>
   </table>
   <a href="/public/lol_add.html">追加する</a>
+  <hr>
+  <form action="/lol_region">
+    <p>地域リーグで絞り込む</p>
+    <input type="radio" name="region" id="lck" value="LCK" required>
+    <label for="lck">LCK</label>
+    <input type="radio" name="region" id="lpl" value="LPL">
+    <label for="lpl">LPL</label>
+    <input type="radio" name="region" id="lec" value="LEC">
+    <label for="lec">LEC</label>
+    <input type="radio" name="region" id="lcs" value="LCS">
+    <label for="lcs">LCS</label>
+    <input type="submit" value="絞り込む">
+  </form>
 </body>
 </html>

@@ -37,6 +37,12 @@ app.get("/lol_add", (req, res) => {
   res.render('lol_list', { data: lol });
 });
 
+// 地域リーグで絞り込む
+app.get("/lol_region", (req, res) => {
+  let region = req.query.region;
+  res.render('lol_region', { data: lol, region: region });
+});
+
 // ===== 2. スポーツカー =====
 let car = [
   { id:1, name:"マスタング GT", maker:"フォード", country:"アメリカ", engine:"5.0L V8", power:486 },
@@ -69,6 +75,12 @@ app.get("/car_add", (req, res) => {
   res.render('car_list', { data: car });
 });
 
+// 最高出力で検索する（入力した値以上の車を表示）
+app.get("/car_power", (req, res) => {
+  let power = Number( req.query.power );
+  res.render('car_power', { data: car, power: power });
+});
+
 // ===== 3. フレンチの料理 =====
 let french = [
   { id:1, name:"エスカルゴのブルゴーニュ風", course:"前菜", ingredient:"エスカルゴ", price:1800 },
@@ -99,6 +111,31 @@ app.get("/french_add", (req, res) => {
   let newdata = { id: id, name: name, course: course, ingredient: ingredient, price: price };
   french.push( newdata );
   res.render('french_list', { data: french });
+});
+
+// おまかせコース：各コースから1品ずつランダムに選ぶ
+app.get("/french_course", (req, res) => {
+  let courses = [ "前菜", "スープ", "魚料理", "肉料理", "デザート" ];
+  let menu = [];
+  let total = 0;
+  for( let course of courses ) {
+    // このコースの料理を集める（numberは一覧での番号）
+    let candidates = [];
+    let number = 0;
+    for( let row of french ) {
+      if( row.course == course ) {
+        candidates.push( { number: number, dish: row } );
+      }
+      number += 1;
+    }
+    // 候補の中から1つをランダムに選ぶ
+    if( candidates.length > 0 ) {
+      const num = Math.floor( Math.random() * candidates.length );
+      menu.push( candidates[num] );
+      total += candidates[num].dish.price;
+    }
+  }
+  res.render('french_course', { menu: menu, total: total });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
