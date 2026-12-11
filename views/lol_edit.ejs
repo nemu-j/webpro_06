@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.team %>の編集</title>
+</head>
+<body>
+  <h2><%= data.team %>の編集</h2>
+  <form action="/lol/update/<%= id %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>チーム名</td><td><input type="text" name="team" value="<%= data.team %>" required></td></tr>
+      <tr><td>地域リーグ</td><td><input type="text" name="region" value="<%= data.region %>" required></td></tr>
+      <tr><td>略称</td><td><input type="text" name="code" value="<%= data.code %>" required></td></tr>
+      <tr><td>拠点</td><td><input type="text" name="country" value="<%= data.country %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/lol/<%= id %>">キャンセル</a>
+</body>
+</html>

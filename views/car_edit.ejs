@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/car/update/<%= id %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>車名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>メーカー</td><td><input type="text" name="maker" value="<%= data.maker %>" required></td></tr>
+      <tr><td>メーカーの国</td><td><input type="text" name="country" value="<%= data.country %>" required></td></tr>
+      <tr><td>エンジン</td><td><input type="text" name="engine" value="<%= data.engine %>" required></td></tr>
+      <tr><td>最高出力（PS）</td><td><input type="number" name="power" value="<%= data.power %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/car/<%= id %>">キャンセル</a>
+</body>
+</html>

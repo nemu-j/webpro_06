@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.team %>の削除</title>
+</head>
+<body>
+  <h2>このチームを削除しますか？</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>チーム名</td><td><%= data.team %></td></tr>
+    <tr><td>地域リーグ</td><td><%= data.region %></td></tr>
+    <tr><td>略称</td><td><%= data.code %></td></tr>
+    <tr><td>拠点</td><td><%= data.country %></td></tr>
+  </table>
+  <form action="/lol/delete/<%= id %>" method="post">
+    <input type="submit" value="削除">
+  </form>
+  <a href="/lol/<%= id %>">キャンセル</a>
+</body>
+</html>
