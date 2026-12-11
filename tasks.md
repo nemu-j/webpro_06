@@ -41,13 +41,13 @@
   - [x] データ構造 :writing_hand:
   - [x] リソース名ごとの機能の詳細 :writing_hand:
   - [ ] 授業で説明していない技術の概要と採用理由 :writing_hand:
-- [ ] 管理者向け仕様書の作業（1つ）
-  - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
-  - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
+- [x] 管理者向け仕様書の作業（1つ）
+  - [x] インストールから起動までの手順確認 :computer:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法 :writing_hand:
+  - [x] 起動できない場合 :writing_hand:
+  - [x] 終了方法 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
 - [ ] 利用者向け仕様書の作業（代表的なシステム1つ）
   - [ ] 説明するシステムの決定 :thinking:
   - [ ] 構成の検討 :thinking:
